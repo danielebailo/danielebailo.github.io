@@ -1,0 +1,22 @@
+/* Elementi condivisi dalle tre versioni: stesso contenuto, stesso ordine. */
+.workflow{gap:0;border:1px solid var(--line);background:var(--white)}
+.workflow li{min-width:0}
+.workflow li+li{border-left:1px solid var(--line)}
+.workflow a{aspect-ratio:1;height:100%;border:0;padding:16px 14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;border-radius:0}
+.workflow a:focus-visible{outline-offset:-4px}
+.workflow strong{font-size:.81rem;line-height:1.4;margin-top:9px;min-height:2.8em}
+.phase-number{font-size:1.25rem}
+.phase-state{font-size:.72rem;margin-top:10px;line-height:1.5}
+.phase-arrow{right:12px;top:auto;bottom:12px;opacity:.65}
+.radar-dimension-key{margin:22px 0 28px;border-top:1px solid var(--line);padding-top:22px}
+.radar-dimension-key>h3{font-size:1.4rem}
+.radar-dimension-key>.micro{margin-top:10px}
+.radar-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin-top:16px}
+.radar-dimension{padding:17px 0;border-top:1px solid var(--line)}
+.radar-dimension h4{font-size:.94rem}
+.radar-dimension dl{font-size:.82rem;margin:11px 0 0}
+.radar-dimension dl>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;margin-top:8px}
+.radar-dimension dt{color:var(--muted);font-size:.74rem}
+.radar-dimension dd{margin:0}
+@media(max-width:1000px){.workflow{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.workflow li{border-left:0}.workflow li:nth-child(3n+2),.workflow li:nth-child(3n+3){border-left:1px solid var(--line)}.workflow li:nth-child(n+4){border-top:1px solid var(--line)}.workflow a{padding:18px}.workflow strong{font-size:.85rem}.phase-arrow{display:none}}
+@media(max-width:700px){.workflow{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.workflow li:nth-child(n){border-left:0;border-top:0}.workflow li:nth-child(even){border-left:1px solid var(--line)}.workflow li:nth-child(n+3){border-top:1px solid var(--line)}.workflow a{padding:13px}.workflow strong{font-size:.8rem;min-height:2.8em}.phase-state{font-size:.7rem;margin-top:8px}.radar-dimensions{grid-template-columns:1fr}.radar-dimension dl>div{grid-template-columns:105px minmax(0,1fr)}}

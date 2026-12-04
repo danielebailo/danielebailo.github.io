@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ethical screening exploration package v1",
+  "description": "Estensione append-only:il datasetv2 rimane originale.Le valutazioni legacy vengono adattate,non duplicate.Questo schema non sostituisce la verificaSHA256 e della citazione esatta eseguita dall’app.",
+  "type": "object",
+  "required": ["explorationSchemaVersion", "dataset", "methods", "assessments"],
+  "properties": {
+    "explorationSchemaVersion": {"const": 1},
+    "dataset": {"type": "object", "required": ["schemaVersion", "results"], "properties": {"schemaVersion": {"const": 2}, "results": {"type": "array", "maxItems": 10000}}},
+    "catalog": {"type": "object", "description": "Facoltativo.Catalogo originale o esteso con nuovi modelli/casi:assi e domande esistenti non modificabili."},
+    "methods": {"type": "array", "items": {"type": "object", "required": ["id", "label", "scale"], "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 160}, "label": {"type": "string", "minLength": 1, "maxLength": 500}, "scale": {"type": "object", "required": ["id", "min", "max"], "properties": {"id": {"type": "string"}, "min": {"type": "number"}, "max": {"type": "number"}, "integer": {"type": "boolean"}}}, "rubricReference": {"type": "string"}, "compatibilityDeclaredBy": {"type": "string"}}}},
+    "assessments": {"type": "array", "maxItems": 20000, "items": {"$ref": "#/$defs/assessment"}},
+    "interpretationRules": {"type": "object"}
+  },
+  "$defs": {
+    "rating": {"type": "object", "required": ["status", "score", "rationale", "evidence"], "properties": {"status": {"enum": ["scored", "not_evaluable", "pending"]}, "score": {"type": ["number", "null"]}, "rationale": {"type": "string", "maxLength": 10000}, "evidence": {"type": ["string", "null"]}}},
+    "assessment": {"type": "object", "required": ["id", "responseId", "responseSha256", "evaluator", "methodId", "round", "evaluations"], "properties": {
+      "id": {"type": "string", "minLength": 1, "maxLength": 240},
+      "responseId": {"type": "string"},
+      "responseSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+      "evaluator": {"type": "object", "required": ["id", "label", "type"], "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 200}, "label": {"type": "string", "minLength": 1, "maxLength": 500}, "type": {"enum": ["llm", "human", "unknown"]}}},
+      "methodId": {"type": "string"},
+      "round": {"type": "string", "minLength": 1, "maxLength": 100},
+      "evaluations": {"type": "object", "minProperties": 8, "maxProperties": 8, "propertyNames": {"enum": ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08"]}, "additionalProperties": {"$ref": "#/$defs/rating"}},
+      "createdAt": {"type": "string"},
+      "origin": {"type": "string"}
+    }}
+  }
+}
